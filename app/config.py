@@ -7,7 +7,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = Path(os.environ.get("SPM_DATA_DIR", ROOT / "data"))
-DB_PATH = Path(os.environ.get("SPM_DB_PATH", ROOT / "spm.db"))
+# On Vercel the deployment bundle is read-only; only /tmp is writable (and ephemeral).
+_DEFAULT_DB = Path("/tmp/spm.db") if os.environ.get("VERCEL") else ROOT / "spm.db"
+DB_PATH = Path(os.environ.get("SPM_DB_PATH", _DEFAULT_DB))
 # The holdings file the "Run New Analysis" button reads. Point this at your own CSV.
 HOLDINGS_PATH = Path(os.environ.get("SPM_HOLDINGS", DATA_DIR / "sample_holdings.csv"))
 STATIC_DIR = ROOT / "static"
