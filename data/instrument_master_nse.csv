@@ -1,0 +1,13 @@
+symbol,name,asset_class,sector,equity_like
+INFY,Infosys,Equity,Information Technology,1
+TCS,Tata Consultancy Services,Equity,Information Technology,1
+HDFCBANK,HDFC Bank,Equity,Financials,1
+ICICIBANK,ICICI Bank,Equity,Financials,1
+SUNPHARMA,Sun Pharmaceutical,Equity,Health Care,1
+HINDUNILVR,Hindustan Unilever,Equity,Consumer Staples,1
+MARUTI,Maruti Suzuki,Equity,Consumer Discretionary,1
+TATASTEEL,Tata Steel,Equity,Materials,1
+RELIANCE,Reliance Industries,Equity,Energy,1
+NIFTYBEES,Nippon India Nifty 50 BeES (index ETF),Mutual Funds,,1
+GOLDBEES,Nippon India Gold BeES (gold ETF),Gold,,0
+SILVERBEES,Nippon India Silver ETF,Silver,,0

@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+spm.db
+.pytest_cache/
+*.secret.key

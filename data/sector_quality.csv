@@ -1,0 +1,8 @@
+sector,quality,source
+Information Technology,Strong,SYNTHETIC_DEMO
+Financials,Strong,SYNTHETIC_DEMO
+Health Care,Moderate,SYNTHETIC_DEMO
+Consumer Discretionary,Weak,SYNTHETIC_DEMO
+Industrials,Moderate,SYNTHETIC_DEMO
+Consumer Staples,Strong,SYNTHETIC_DEMO
+Energy,Moderate,SYNTHETIC_DEMO

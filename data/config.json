@@ -1,0 +1,18 @@
+{
+  "currency": "INR",
+  "asset_targets": {
+    "Equity":        {"min": 40, "max": 50},
+    "Mutual Funds":  {"min": 8,  "max": 12},
+    "Gold":          {"min": 10, "max": 15},
+    "Silver":        {"min": 2,  "max": 5},
+    "Debt/FD":       {"min": 18, "max": 25},
+    "Global Equity": {"min": 3,  "max": 8}
+  },
+  "sector_max_pct": 25,
+  "valuation": {
+    "expensive_percentile": 80,
+    "cheap_percentile": 30,
+    "min_history_points": 24,
+    "lookback_months": 120
+  }
+}

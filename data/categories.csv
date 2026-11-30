@@ -1,0 +1,19 @@
+name,kind,evergreen,aliases
+Equity,asset_class,1,Equities|Stocks|Direct Equity|Indian Equity
+Mutual Funds,asset_class,1,Mutual Fund|MF|MFs
+Debt/Fixed Income,asset_class,1,Debt/FD|Debt|FD|Fixed Deposit|Fixed Income|Bonds
+Gold,asset_class,1,Gold ETF|Sovereign Gold Bond|SGB
+Cash/Liquid,asset_class,1,Cash|Cash and Equivalents|Liquid
+Silver,asset_class,0,Silver ETF
+Global Equity,asset_class,0,US Equity|International Equity|Foreign Equity|Overseas Equity
+Financials,sector,1,Financial Services|Banking|Banks|BFSI|Nifty Financial Services|Nifty Bank
+Information Technology,sector,1,IT|Nifty IT|Info Tech|Information Tech
+Health Care,sector,1,Healthcare|Health-Care|Nifty Healthcare
+Consumer Staples,sector,1,FMCG|Nifty FMCG|Consumer Staple
+Energy,sector,1,Nifty Energy|Oil and Gas|Oil Gas and Consumable Fuels
+Consumer Discretionary,sector,0,Discretionary
+Industrials,sector,0,Capital Goods
+Materials,sector,0,Metals|Nifty Metal|Metals and Mining
+Utilities,sector,0,Power
+Communication Services,sector,0,Telecom|Telecommunication
+Real Estate,sector,0,Realty|Nifty Realty

@@ -1,0 +1,16 @@
+symbol,name,asset_class,sector,equity_like
+IT_A,Sample IT Services A,Equity,Information Technology,1
+IT_B,Sample IT Services B,Equity,Information Technology,1
+BANK_A,Sample Bank A,Equity,Financials,1
+BANK_B,Sample Bank B,Equity,Financials,1
+PHARMA_A,Sample Pharma A,Equity,Health Care,1
+INDL_A,Sample Industrials A,Equity,Industrials,1
+FMCG_A,Sample Consumer Staples A,Equity,Consumer Staples,1
+ENERGY_A,Sample Energy A,Equity,Energy,1
+AUTO_A,Sample Auto A,Equity,Consumer Discretionary,1
+NIFTYFUND_A,Sample Index Fund A,Mutual Funds,,1
+GOLDETF_A,Sample Gold ETF A,Gold,,0
+SILVERETF_A,Sample Silver ETF A,Silver,,0
+FD_BANK_A,Sample Bank Fixed Deposit,Debt/FD,,0
+LIQUIDFUND_A,Sample Liquid Fund A,Debt/FD,,0
+GLOBALETF_A,Sample Global Equity ETF A,Global Equity,,0
