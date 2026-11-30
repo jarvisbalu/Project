@@ -144,6 +144,7 @@ def connect(conn: sqlite3.Connection, user_id: int, connection_id: int, *, redir
         if auth_type == "none" and PROVIDERS.get(row["provider"], {}).get("auth_type") == "oauth":
             auth_type = "oauth"      # connections created before the provider required OAuth
             conn.execute("UPDATE broker_connections SET auth_type='oauth' WHERE connection_id=?", (connection_id,))
+        conn.commit()      # release SQLite's write lock: the hub stores its own state in the same database
         h = hub.connect(connection_id, row["url"], auth_type=auth_type, secret=secret, redirect_uri=redirect_uri)
         tools = json.dumps(h.tools)
         conn.execute("UPDATE broker_connections SET status=?, status_detail=?, tools_json=?,"

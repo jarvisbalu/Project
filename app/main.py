@@ -1,6 +1,7 @@
 """FastAPI app. Run with:  uvicorn app.main:app --reload"""
 from __future__ import annotations
 
+import os
 import re
 import time
 from datetime import datetime, timedelta, timezone
@@ -9,6 +10,7 @@ from pathlib import Path
 from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
+from starlette.concurrency import run_in_threadpool
 from pydantic import BaseModel, Field
 
 from app import config, security
@@ -16,6 +18,7 @@ from app.adapters.csv_adapter import CsvAdapter
 from app.data_loader import load_reference_data
 from app.db import connect, init_db
 from app.mcp_hub import hub
+from app.persist import BlobSync
 from app.services import brokers, probe, reports, targets
 from app.services.analysis import run_analysis
 
@@ -80,10 +83,32 @@ def create_app(db_path: Path | None = None, data_dir: Path | None = None,
     db_file = Path(db_path or config.DB_PATH)
     holdings_file = Path(holdings_path or config.HOLDINGS_PATH)
     key_file = db_file.with_name(db_file.stem + ".secret.key")
+    blob = BlobSync()                 # no-op unless a Vercel Blob store is connected (BLOB_READ_WRITE_TOKEN)
+    blob.pull(db_file)
     init_db(db_file)
+    blob.push(db_file)
+    hub.configure(db_file, key_file)
     failures: dict[str, list[float]] = {}     # login throttling: key -> recent failure times
 
     app = FastAPI(title="Systematic Portfolio Migration", version="0.2.0")
+
+    @app.middleware("http")
+    async def shared_database(request: Request, call_next):
+        # Serverless: fetch the latest database before an API call, store it again if the call changed it.
+        if not blob.enabled or not request.url.path.startswith("/api/"):
+            return await call_next(request)
+        await run_in_threadpool(blob.pull, db_file)
+        response = await call_next(request)
+        await run_in_threadpool(blob.push, db_file)
+        return response
+
+    def public_base(request: Request) -> str:
+        env = os.environ.get("SPM_PUBLIC_URL")
+        if env:
+            return env.rstrip("/")
+        proto = (request.headers.get("x-forwarded-proto") or request.url.scheme).split(",")[0].strip()
+        host = (request.headers.get("x-forwarded-host") or request.headers.get("host") or request.url.netloc)
+        return f"{proto}://{host.split(',')[0].strip()}"
 
     def conn():
         c = connect(db_file)
@@ -271,7 +296,7 @@ def create_app(db_path: Path | None = None, data_dir: Path | None = None,
 
     @app.post("/api/brokers/{cid}/connect")
     def api_broker_connect(cid: int, request: Request, u=Depends(user), c=Depends(conn)):
-        redirect = str(request.base_url).rstrip("/") + "/api/mcp/oauth/callback"
+        redirect = public_base(request) + "/api/mcp/oauth/callback"
         return run_guarded(brokers.connect, c, u["user_id"], cid, redirect_uri=redirect, key_file=key_file)
 
     @app.get("/api/brokers/{cid}")

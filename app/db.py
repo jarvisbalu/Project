@@ -136,6 +136,20 @@ CREATE TABLE IF NOT EXISTS target_history (
   changed_at TEXT NOT NULL
 );
 
+-- Live state of each MCP connection. Kept in the database (not in process memory) so that it survives
+-- serverless instances: the sign-in can start on one instance and finish on another. Tokens are Fernet-encrypted.
+CREATE TABLE IF NOT EXISTS mcp_sessions (
+  connection_id INTEGER PRIMARY KEY,
+  status TEXT NOT NULL DEFAULT 'closed',
+  detail TEXT NOT NULL DEFAULT '',
+  tools_json TEXT NOT NULL DEFAULT '[]',
+  auth_url TEXT,
+  oauth_state TEXT, code_verifier_enc TEXT, token_endpoint TEXT, resource TEXT, redirect_uri TEXT,
+  client_info_enc TEXT, tokens_enc TEXT,
+  updated_at TEXT
+);
+CREATE INDEX IF NOT EXISTS ix_mcp_state ON mcp_sessions(oauth_state);
+
 CREATE TABLE IF NOT EXISTS audit_logs (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   user_id INTEGER, event TEXT NOT NULL, detail TEXT, created_at TEXT NOT NULL
