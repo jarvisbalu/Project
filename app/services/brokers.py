@@ -32,10 +32,10 @@ PROVIDERS: dict[str, dict] = {
         "note": "Real MCP protocol against a fake broker. Start it with: python scripts/mock_broker_mcp.py"},
     "zerodha_kite": {
         "label": "Zerodha (Kite MCP)", "transport": "mcp_http", "url": "https://mcp.kite.trade/mcp",
-        "auth_type": "none", "verified": False,
-        "note": "Hosted server published by Zerodha. Sign-in is normally done through a login link the server "
-                "returns. NOT yet verified from this app with a real account. Order tools exist on that server; "
-                "this app blocks them."},
+        "auth_type": "oauth", "verified": False,
+        "note": "Hosted server published by Zerodha. It now requires OAuth (401 + resource_metadata without a "
+                "token), so Connect returns an authorization link to approve. NOT yet verified from this app "
+                "with a real account. Order tools exist on that server; this app blocks them."},
     "indmoney": {
         "label": "INDmoney (MCP)", "transport": "mcp_http", "url": "https://mcp.indmoney.com/mcp",
         "auth_type": "oauth", "verified": False,
@@ -140,7 +140,11 @@ def connect(conn: sqlite3.Connection, user_id: int, connection_id: int, *, redir
         conn.commit()
     else:
         secret = security.decrypt(row["secret_enc"], key_file) if row["secret_enc"] else None
-        h = hub.connect(connection_id, row["url"], auth_type=row["auth_type"], secret=secret, redirect_uri=redirect_uri)
+        auth_type = row["auth_type"]
+        if auth_type == "none" and PROVIDERS.get(row["provider"], {}).get("auth_type") == "oauth":
+            auth_type = "oauth"      # connections created before the provider required OAuth
+            conn.execute("UPDATE broker_connections SET auth_type='oauth' WHERE connection_id=?", (connection_id,))
+        h = hub.connect(connection_id, row["url"], auth_type=auth_type, secret=secret, redirect_uri=redirect_uri)
         tools = json.dumps(h.tools)
         conn.execute("UPDATE broker_connections SET status=?, status_detail=?, tools_json=?,"
                      " last_connected_at=COALESCE(?, last_connected_at) WHERE connection_id=?",
