@@ -1,0 +1,11 @@
+.git
+.venv
+__pycache__
+*.pyc
+.pytest_cache
+spm.db
+*.secret.key
+tests
+.env
+README.md
+run.bat
